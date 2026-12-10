@@ -1,3 +1,9 @@
+"""
+Camera.py integrates a trained YOLO26 model with a local devide camera (numbered 0).
+The majority of this code has been created by Prof. Susan Fox
+Adapted by Ruta, Rama and Timna on 2026-12-09.
+"""  
+
 import cv2
 import ultralytics
 
@@ -12,9 +18,9 @@ while True:
     ret, img = cap.read()
     if not ret:
         break
-    # ADD A PASS TO THE MODEL
+    # passes in the model
     results = model(img, stream=True)
-    # DISPLAY THE RESULT
+    # displays the result
     for result in results:
         annotated_img = result.plot()
         cv2.imshow("Webcam", annotated_img)
